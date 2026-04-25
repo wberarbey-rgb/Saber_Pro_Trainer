@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Saber Pro Prep — Preparación ICFES</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --primary:#1D9E75;--primary-light:#E1F5EE;--primary-dark:#085041;
+  --accent:#378ADD;--accent-light:#E6F1FB;
+  --warn:#BA7517;--warn-light:#FAEEDA;
+  --danger:#A32D2D;--danger-light:#FCEBEB;
+  --purple:#534AB7;--purple-light:#EEEDFE;
+  --coral:#993C1D;--coral-light:#FAECE7;
+  --text:#1a1a1a;--muted:#6b7280;--border:#e5e7eb;
+  --bg:#ffffff;--surface:#f9fafb;--surface2:#f3f4f6;
+  --radius:12px;--radius-sm:8px;--shadow:0 1px 3px rgba(0,0,0,0.08);
+}
+@media(prefers-color-scheme:dark){
+  :root{--text:#f3f4f6;--muted:#9ca3af;--border:#374151;--bg:#111827;--surface:#1f2937;--surface2:#374151}
+}
+body{font-family:'Segoe UI',system-ui,sans-serif;color:var(--text);background:var(--surface);min-height:100vh;font-size:15px}
+.app{max-width:680px;margin:0 auto;padding:0 16px 80px}
+
+/* ── TOPBAR ── */
+.topbar{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;margin:0 -16px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{width:32px;height:32px;background:var(--primary);border-radius:8px;display:flex;align-items:center;justify-content:center}
+.logo-icon svg{width:18px;height:18px;fill:white}
+.logo h1{font-size:16px;font-weight:700;color:var(--primary)}
+.topbar-right{display:flex;align-items:center;gap:8px}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--primary-light);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--primary-dark);cursor:pointer;flex-shrink:0}
+.logout-btn{font-size:12px;color:var(--muted);border:1px solid var(--border);border-radius:var(--radius-sm);padding:5px 10px;background:none;cursor:pointer}
+.firebase-badge{font-size:11px;padding:3px 8px;background:var(--warn-light);color:var(--warn);border-radius:20px;font-weight:600;display:none}
+
+/* ── SCREENS ── */
+.screen{display:none;padding:24px 0}
+.screen.active{display:block}
+
+/* ── AUTH ── */
+.auth-wrap{max-width:400px;margin:40px auto 0}
+.auth-logo{text-align:center;margin-bottom:28px}
+.auth-logo-icon{width:64px;height:64px;border-radius:16px;background:var(--primary);display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.auth-logo-icon svg{width:32px;height:32px;fill:white}
+.auth-logo h2{font-size:22px;font-weight:700}
+.auth-logo p{font-size:13px;color:var(--muted);margin-top:4px}
+.card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.tab-switch{display:flex;border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden;margin-bottom:20px}
+.tsw-btn{flex:1;padding:10px;font-size:14px;font-weight:600;border:none;background:none;cursor:pointer;color:var(--muted);transition:all .15s}
+.tsw-btn.active{background:var(--primary);color:#fff}
+.fg{margin-bottom:14px}
+.fg label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:.05em}
+.fg input,.fg select{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:14px;background:var(--bg);color:var(--text);outline:none;transition:border .15s}
+.fg input:focus,.fg select:focus{border-color:var(--primary)}
+.btn-p{width:100%;padding:12px;background:var(--primary);color:#fff;border:none;border-radius:var(--radius-sm);font-size:15px;font-weight:700;cursor:pointer;transition:opacity .15s}
+.btn-p:hover{opacity:.88}
+.btn-p:disabled{opacity:.45;cursor:not-allowed}
+.msg{font-size:13px;padding:10px 12px;border-radius:var(--radius-sm);margin-top:10px;text-align:center;display:none}
+.msg.err{background:var(--danger-light);color:var(--danger);display:block}
+.msg.ok{background:var(--primary-light);color:var(--primary-dark);display:block}
+.firebase-info{background:var(--accent-light);border:1px solid #B5D4F4;border-radius:var(--radius-sm);padding:12px;font-size:12px;color:var(--text);margin-bottom:16px;line-height:1.6}
+.firebase-info strong{color:var(--accent)}
+.config-section{margin-bottom:16px}
+.config-section summary{font-size:13px;font-weight:600;cursor:pointer;color:var(--accent);padding:6px 0}
+
+/* ── SETUP ── */
+.setup-wrap{max-width:520px;margin:0 auto}
+.steps-bar{display:flex;gap:6px;margin-bottom:20px}
+.step-seg{height:4px;flex:1;border-radius:2px;background:var(--border);transition:background .25s}
+.step-seg.done{background:var(--primary)}
+.step-seg.active{background:var(--accent)}
+.setup-head h2{font-size:18px;font-weight:700;margin-bottom:4px}
+.setup-head p{font-size:13px;color:var(--muted);margin-bottom:20px}
+.day-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0}
+.day-btn{padding:8px 4px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:12px;font-weight:600;cursor:pointer;background:var(--bg);color:var(--muted);text-align:center;transition:all .15s}
+.day-btn.sel{background:var(--primary);color:#fff;border-color:var(--primary)}
+.slider-row{display:flex;align-items:center;gap:12px;margin:10px 0}
+.slider-row label{font-size:13px;color:var(--muted);flex-shrink:0}
+.slider-row input[type=range]{flex:1;accent-color:var(--primary)}
+.slider-val{font-size:16px;font-weight:700;min-width:44px;color:var(--primary)}
+.intensity-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.ic-card{border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;cursor:pointer;transition:all .15s;background:var(--bg)}
+.ic-card:hover{border-color:var(--primary)}
+.ic-card.sel{border-color:var(--primary);background:var(--primary-light)}
+.ic-card h4{font-size:13px;font-weight:700;margin-bottom:4px}
+.ic-card p{font-size:11px;color:var(--muted);line-height:1.4}
+.btn-row{display:flex;gap:10px;margin-top:20px}
+.btn-sec{flex:1;padding:11px;border:1px solid var(--border);border-radius:var(--radius-sm);background:none;font-size:14px;cursor:pointer;color:var(--text);font-weight:600}
+.btn-main{flex:2;padding:11px;background:var(--primary);color:#fff;border:none;border-radius:var(--radius-sm);font-size:14px;font-weight:700;cursor:pointer}
+
+/* MODULE SELECTOR */
+.mod-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.mod-card{border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;cursor:pointer;transition:all .15s;background:var(--bg);display:flex;align-items:flex-start;gap:8px}
+.mod-card:hover{border-color:var(--accent)}
+.mod-card.sel{border-color:var(--accent);background:var(--accent-light)}
+.mod-cb{width:18px;height:18px;border:2px solid var(--border);border-radius:4px;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.mod-card.sel .mod-cb{background:var(--accent);border-color:var(--accent)}
+.mod-card.sel .mod-cb::after{content:'✓';color:#fff;font-size:11px;font-weight:700}
+.mod-info h5{font-size:13px;font-weight:700;margin-bottom:2px}
+.mod-info span{font-size:11px;color:var(--muted)}
+.tag-gen{font-size:10px;padding:2px 6px;border-radius:20px;background:var(--primary-light);color:var(--primary-dark);font-weight:700;display:inline-block;margin-bottom:4px}
+.tag-esp{font-size:10px;padding:2px 6px;border-radius:20px;background:var(--purple-light);color:var(--purple);font-weight:700;display:inline-block;margin-bottom:4px}
+
+/* ── DASHBOARD NAV ── */
+.dash-nav{display:flex;border-bottom:1px solid var(--border);gap:0;overflow-x:auto;scrollbar-width:none}
+.dash-nav::-webkit-scrollbar{display:none}
+.dn-btn{padding:12px 14px;font-size:13px;font-weight:600;cursor:pointer;border-bottom:2px solid transparent;color:var(--muted);background:none;border-top:none;border-left:none;border-right:none;white-space:nowrap;transition:all .15s}
+.dn-btn.active{color:var(--primary);border-bottom-color:var(--primary)}
+.tab-pane{display:none;padding-top:20px}
+.tab-pane.active{display:block}
+
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:20px}
+@media(min-width:480px){.stats-grid{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px;text-align:center}
+.stat .sl{font-size:11px;color:var(--muted);margin-bottom:4px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.stat .sv{font-size:22px;font-weight:800;color:var(--primary)}
+.stat .sb{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* EVAL */
+.eval-prog{margin-bottom:16px}
+.eval-prog-bar{height:6px;background:var(--border);border-radius:3px;overflow:hidden;margin-top:6px}
+.eval-prog-fill{height:100%;background:var(--primary);border-radius:3px;transition:width .3s}
+.q-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.q-area-tag{font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px}
+.q-text{font-size:15px;line-height:1.65;margin-bottom:18px;white-space:pre-line}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;background:var(--bg);text-align:left;font-size:14px;color:var(--text);transition:all .15s;width:100%}
+.opt:hover{border-color:var(--accent);background:var(--accent-light)}
+.opt.sel{border-color:var(--accent);background:var(--accent-light)}
+.opt.correct{border-color:var(--primary)!important;background:var(--primary-light)!important}
+.opt.wrong{border-color:var(--danger)!important;background:var(--danger-light)!important}
+.opt-letter{width:24px;height:24px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.feedback-box{margin-top:12px;padding:12px;border-radius:var(--radius-sm);font-size:13px;line-height:1.6;display:none}
+.nav-row{display:flex;gap:10px;margin-top:14px}
+.btn-skip{padding:11px 16px;border:1px solid var(--border);border-radius:var(--radius-sm);background:none;font-size:13px;font-weight:600;cursor:pointer;color:var(--muted)}
+.btn-next{flex:1;padding:11px;background:var(--primary);color:#fff;border:none;border-radius:var(--radius-sm);font-size:14px;font-weight:700;cursor:pointer}
+.btn-next:disabled{opacity:.4;cursor:not-allowed}
+
+/* RESULTS */
+.area-result{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:8px}
+.ar-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.ar-name{flex:1;font-size:14px;font-weight:600}
+.ar-bar{height:6px;width:80px;background:var(--border);border-radius:3px;overflow:hidden}
+.ar-fill{height:100%;border-radius:3px}
+.ar-score{font-size:14px;font-weight:800;min-width:38px;text-align:right}
+.ar-label{font-size:11px;color:var(--muted);min-width:80px;text-align:right}
+
+/* PLAN */
+.plan-header{border-radius:var(--radius);padding:16px;margin-bottom:16px}
+.plan-badge{display:inline-block;font-size:12px;padding:3px 12px;border-radius:20px;font-weight:800;margin-bottom:8px}
+.week-block{margin-bottom:16px}
+.week-title{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px}
+.plan-item{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:6px}
+.pi-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.pi-title{flex:1;font-size:14px;font-weight:500}
+.pi-time{font-size:12px;color:var(--muted);flex-shrink:0}
+.check-box{width:22px;height:22px;border-radius:50%;border:1px solid var(--border);background:none;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.check-box.done{background:var(--primary);border-color:var(--primary)}
+.check-box.done::after{content:'✓';color:#fff;font-size:12px;font-weight:700}
+.pi-title.done-txt{text-decoration:line-through;color:var(--muted)}
+
+/* PROFILE */
+.profile-avatar{width:60px;height:60px;border-radius:50%;background:var(--primary-light);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:var(--primary-dark)}
+.info-row{display:flex;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border);gap:10px}
+.info-row:last-child{border-bottom:none}
+.ir-label{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em;flex-shrink:0;width:130px;padding-top:2px}
+.ir-val{font-size:14px;font-weight:600;flex:1}
+.badge-pill{display:inline-block;font-size:11px;padding:2px 10px;border-radius:20px;font-weight:700;margin:2px}
+
+/* MISC */
+.tip{background:var(--accent-light);border:1px solid #B5D4F4;border-radius:var(--radius-sm);padding:14px;font-size:13px;line-height:1.65;margin:12px 0}
+.tip strong{color:var(--accent)}
+.empty{text-align:center;padding:40px 16px;color:var(--muted);font-size:14px}
+.empty .ei{font-size:36px;margin-bottom:12px}
+.section-title{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin:20px 0 10px}
+.loading{text-align:center;padding:30px;color:var(--muted);font-size:14px}
+.spinning::after{content:'';display:inline-block;width:20px;height:20px;border:2px solid var(--border);border-top-color:var(--primary);border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-left:8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hist-row{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:6px}
+.progress-pct{font-size:11px;font-weight:700;color:var(--muted)}
+@media(max-width:480px){.mod-grid{grid-template-columns:1fr}.intensity-cards{grid-template-columns:1fr 1fr}.stats-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- TOPBAR -->
+<div class="topbar" id="topbar" style="display:none">
+  <div class="logo">
+    <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+    <h1>Saber Pro Prep</h1>
+  </div>
+  <div class="topbar-right">
+    <span class="firebase-badge" id="fb-badge">🔥 Firebase</span>
+    <div class="avatar" id="top-avatar">?</div>
+    <button class="logout-btn" onclick="doLogout()">Salir</button>
+  </div>
+</div>
+
+<!-- AUTH SCREEN -->
+<div class="screen active" id="screen-auth">
+  <div class="auth-wrap">
+    <div class="auth-logo">
+      <div class="auth-logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+      <h2>Saber Pro Prep</h2>
+      <p>Tu plataforma inteligente de preparación ICFES</p>
+    </div>
+
+    <!-- FIREBASE CONFIG PANEL -->
+    <div class="card" style="margin-bottom:16px" id="config-card">
+      <div class="firebase-info">
+        <strong>⚙️ Configuración Firebase (backend gratuito)</strong><br>
+        Esta app usa Firebase como backend gratuito para guardar datos en la nube y sincronizar entre dispositivos.
+        <details style="margin-top:8px">
+          <summary style="cursor:pointer;color:var(--accent);font-weight:600">📖 ¿Cómo crear un proyecto Firebase gratis?</summary>
+          <ol style="margin-top:8px;padding-left:18px;line-height:2">
+            <li>Ve a <strong>console.firebase.google.com</strong></li>
+            <li>Clic en <strong>"Crear un proyecto"</strong> → ponle un nombre</li>
+            <li>En el menú lateral: <strong>Compilación → Authentication</strong> → Comenzar → habilita <strong>Correo/contraseña</strong></li>
+            <li>En el menú lateral: <strong>Compilación → Firestore Database</strong> → Crear base de datos → Modo producción</li>
+            <li>En <strong>Configuración del proyecto</strong> (ícono ⚙️) → <strong>"Tu aplicación"</strong> → Web (&lt;/&gt;) → registra la app</li>
+            <li>Copia los valores de <strong>apiKey, authDomain, projectId, appId</strong> y pégalos abajo</li>
+            <li>En Firestore → <strong>Reglas</strong>: pega estas reglas para permitir solo usuarios autenticados:<br>
+            <code style="font-size:11px;background:var(--surface2);padding:4px 6px;border-radius:4px;display:block;margin-top:4px">rules_version = '2';<br>service cloud.firestore {<br>&nbsp;&nbsp;match /databases/{db}/documents {<br>&nbsp;&nbsp;&nbsp;&nbsp;match /users/{uid} {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;allow read,write: if request.auth.uid == uid;<br>&nbsp;&nbsp;&nbsp;&nbsp;}<br>&nbsp;&nbsp;}<br>}</code></li>
+          </ol>
+        </details>
+        <p style="margin-top:8px;font-size:11px;color:var(--muted)">Sin Firebase, la app funciona en modo local (datos guardados solo en este navegador).</p>
+      </div>
+      <details class="config-section" id="fb-config-details">
+        <summary>🔧 Configurar credenciales Firebase</summary>
+        <div style="margin-top:12px">
+          <div class="fg"><label>API Key</label><input type="text" id="cfg-apikey" placeholder="AIzaSy..." /></div>
+          <div class="fg"><label>Auth Domain</label><input type="text" id="cfg-authdomain" placeholder="mi-proyecto.firebaseapp.com" /></div>
+          <div class="fg"><label>Project ID</label><input type="text" id="cfg-projectid" placeholder="mi-proyecto-12345" /></div>
+          <div class="fg"><label>App ID</label><input type="text" id="cfg-appid" placeholder="1:123:web:abc..." /></div>
+          <button class="btn-p" onclick="saveFirebaseConfig()" style="width:auto;padding:10px 20px">Guardar y conectar</button>
+          <div id="cfg-msg" class="msg"></div>
+        </div>
+      </details>
+      <div id="fb-status" style="font-size:13px;color:var(--muted);margin-top:8px">
+        Estado: <strong id="fb-status-text" style="color:var(--warn)">Sin configurar (modo local)</strong>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="tab-switch">
+        <button class="tsw-btn active" onclick="switchAuth('login')">Iniciar sesión</button>
+        <button class="tsw-btn" onclick="switchAuth('register')">Crear cuenta</button>
+      </div>
+
+      <div id="form-login">
+        <div class="fg"><label>Correo electrónico</label><input type="email" id="login-email" placeholder="correo@ejemplo.com" /></div>
+        <div class="fg"><label>Contraseña</label><input type="password" id="login-pass" placeholder="••••••••" /></div>
+        <button class="btn-p" onclick="doLogin()" id="btn-login">Ingresar</button>
+        <div id="msg-login" class="msg"></div>
+      </div>
+
+      <div id="form-register" style="display:none">
+        <div class="fg"><label>Nombre completo</label><input type="text" id="reg-name" placeholder="Ej: María Rodríguez" /></div>
+        <div class="fg"><label>Correo electrónico</label><input type="email" id="reg-email" placeholder="correo@ejemplo.com" /></div>
+        <div class="fg"><label>Contraseña</label><input type="password" id="reg-pass" placeholder="Mínimo 6 caracteres" /></div>
+        <div class="fg"><label>Confirmar contraseña</label><input type="password" id="reg-pass2" placeholder="Repite la contraseña" /></div>
+        <button class="btn-p" onclick="doRegister()" id="btn-register">Crear cuenta</button>
+        <div id="msg-register" class="msg"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SETUP SCREEN -->
+<div class="screen" id="screen-setup">
+  <div class="setup-wrap">
+    <div class="steps-bar" id="steps-bar"></div>
+    <div class="card" id="setup-body"></div>
+  </div>
+</div>
+
+<!-- DASHBOARD SCREEN -->
+<div class="screen" id="screen-dash">
+  <div style="padding:16px 0 12px;display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:8px">
+    <div>
+      <div style="font-size:20px;font-weight:800" id="dash-title">Bienvenido</div>
+      <div style="font-size:13px;color:var(--muted)" id="dash-sub"></div>
+    </div>
+  </div>
+  <div class="stats-grid" id="stats-grid"></div>
+  <div class="dash-nav" id="dash-nav">
+    <button class="dn-btn active" onclick="switchTab('plan')">📋 Plan</button>
+    <button class="dn-btn" onclick="switchTab('eval')">🔬 Diagnóstico</button>
+    <button class="dn-btn" onclick="switchTab('simulacro')">⏱️ Simulacro</button>
+    <button class="dn-btn" onclick="switchTab('results')">📊 Resultados</button>
+    <button class="dn-btn" onclick="switchTab('profile')">👤 Perfil</button>
+  </div>
+  <div class="tab-pane active" id="tab-plan"></div>
+  <div class="tab-pane" id="tab-eval"></div>
+  <div class="tab-pane" id="tab-simulacro"></div>
+  <div class="tab-pane" id="tab-results"></div>
+  <div class="tab-pane" id="tab-profile"></div>
+</div>
+
+</div><!-- .app -->
+
+<!-- Firebase SDKs -->
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, updateProfile } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+import { getFirestore, doc, setDoc, getDoc, updateDoc } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+
+// ═══════════════════════════════════════════
+// MODULES / QUESTIONS DATA
+// ═══════════════════════════════════════════
+const MODULES = {
+  // GENÉRICAS (obligatorias)
+  lectura:    { id:'lectura',    name:'Lectura Crítica',         type:'gen', color:'#1D9E75', desc:'Comprensión, interpretación y valoración de textos' },
+  razon:      { id:'razon',      name:'Razonamiento Cuantitativo',type:'gen', color:'#378ADD', desc:'Matemáticas aplicadas, estadística, lógica numérica' },
+  comunicacion:{ id:'comunicacion',name:'Comunicación Escrita',  type:'gen', color:'#534AB7', desc:'Gramática, redacción, producción de textos argumentativos' },
+  ciudadanas: { id:'ciudadanas', name:'Competencias Ciudadanas', type:'gen', color:'#BA7517', desc:'Constitución, derechos, convivencia democrática' },
+  ingles:     { id:'ingles',     name:'Inglés',                  type:'gen', color:'#993C1D', desc:'Reading comprehension, grammar, vocabulary' },
+  // ESPECÍFICAS
+  analisis_ec:{ id:'analisis_ec',name:'Análisis Económico',      type:'esp', color:'#0F6E56', desc:'Micro y macroeconomía, mercados, política fiscal' },
+  atenc_salud:{ id:'atenc_salud',name:'Atención en Salud',       type:'esp', color:'#D85A30', desc:'Diagnóstico, tratamiento, farmacología básica' },
+  diseno_infra:{ id:'diseno_infra',name:'Diseño de Infraestructura',type:'esp', color:'#185FA5', desc:'Estructuras, proyectos de ingeniería civil' },
+  diseno_ind: { id:'diseno_ind', name:'Diseño de Procesos Industriales',type:'esp', color:'#3B6D11', desc:'Procesos de manufactura, optimización industrial' },
+  eval_servicios:{ id:'eval_servicios',name:'Evaluación de Servicios de Salud',type:'esp', color:'#72243E', desc:'Epidemiología, salud pública, gestión sanitaria' },
+  formacion_civ:{ id:'formacion_civ',name:'Formación Ciudadana',  type:'esp', color:'#633806', desc:'Pedagogía ciudadana, convivencia, democracia' },
+  info_contable:{ id:'info_contable',name:'Información y Control Contable',type:'esp', color:'#3C3489', desc:'Contabilidad, auditoría, control fiscal' },
+  intervencion_soc:{ id:'intervencion_soc',name:'Intervención en Procesos Sociales',type:'esp', color:'#7F77DD', desc:'Trabajo social, políticas sociales, comunidad' },
+  invest_cs:  { id:'invest_cs',  name:'Investigación en Ciencias Sociales',type:'esp', color:'#639922', desc:'Metodología de investigación social, estadística' },
+  invest_jur: { id:'invest_jur', name:'Investigación Jurídica',  type:'esp', color:'#D4537E', desc:'Derecho, jurisprudencia, argumentación legal' },
+  pensam_cient:{ id:'pensam_cient',name:'Pensamiento Científico', type:'esp', color:'#1D9E75', desc:'Método científico, física, química, biología' },
+  procesos_com:{ id:'procesos_com',name:'Procesos Comunicativos', type:'esp', color:'#378ADD', desc:'Comunicación social, medios, lenguaje audiovisual' },
+  produccion_agric:{ id:'produccion_agric',name:'Producción Agrícola',type:'esp', color:'#639922', desc:'Agronomía, suelos, cultivos, agrosistemas' },
+  produccion_pec:{ id:'produccion_pec',name:'Producción Pecuaria',type:'esp', color:'#BA7517', desc:'Zootecnia, sanidad animal, producción pecuaria' },
+  promo_salud:{ id:'promo_salud',name:'Promoción de la Salud',   type:'esp', color:'#0F6E56', desc:'Prevención de enfermedades, salud comunitaria' },
+  proyecto_arq:{ id:'proyecto_arq',name:'Proyecto de Arquitectura',type:'esp', color:'#534AB7', desc:'Diseño arquitectónico, urbanismo, hábitat' },
+  salud_animal:{ id:'salud_animal',name:'Salud y Bienestar Animal',type:'esp', color:'#993C1D', desc:'Medicina veterinaria, bienestar animal' },
+  comunicacion_jur:{ id:'comunicacion_jur',name:'Comunicación Jurídica',type:'esp', color:'#A32D2D', desc:'Redacción jurídica, documentos legales, argumentación' },
+  enfermeria:  { id:'enfermeria', name:'Cuidado de Enfermería',  type:'esp', color:'#D85A30', desc:'Cuidado clínico y comunitario, enfermería' },
+  diagn_salud_oral:{ id:'diagn_salud_oral',name:'Diagnóstico y Tratamiento Oral',type:'esp', color:'#72243E', desc:'Odontología, patología oral, clínica dental' },
+  psicologia:  { id:'psicologia', name:'Análisis de Problemáticas Psicológicas',type:'esp', color:'#7F77DD', desc:'Psicología clínica, diagnóstico, intervención' },
+};
+
+const QUESTIONS = {
+  lectura:[
+    {q:'Lee el fragmento:\n"La ciencia no es un cuerpo de conocimientos sino un método para ganar conocimientos"\n¿Cuál es la idea central?',opts:['La ciencia almacena saber','El método científico es lo esencial de la ciencia','El conocimiento es relativo','La ciencia se aprende en libros'],ans:1,tip:'La afirmación resalta el método sobre el resultado.'},
+    {q:'¿Cuál conector expresa causa-efecto?\n"Estudió mucho ___ aprobó el examen."',opts:['aunque','sin embargo','por lo tanto','a pesar de'],ans:2,tip:'Los conectores consecutivos (por lo tanto, así que) expresan consecuencia.'},
+    {q:'Un texto que defiende una postura con argumentos y evidencias es:',opts:['Narrativo','Descriptivo','Argumentativo','Lírico'],ans:2,tip:'El texto argumentativo tiene tesis, argumentos y conclusión.'},
+    {q:'¿Qué significa "inferir" en lectura crítica?',opts:['Copiar información','Deducir ideas no explícitas en el texto','Resumir párrafos','Identificar sinónimos'],ans:1,tip:'Inferir es llegar a conclusiones que el texto sugiere pero no dice directamente.'},
+    {q:'En un texto de opinión, ¿qué diferencia un argumento de una afirmación sin soporte?',opts:['El argumento es más corto','El argumento incluye evidencia o razones','La afirmación siempre es verdadera','El argumento usa lenguaje formal'],ans:1,tip:'Un argumento requiere respaldo: datos, ejemplos o razonamiento lógico.'},
+  ],
+  razon:[
+    {q:'Si 2x + 4 = 14, ¿cuánto vale x?',opts:['4','5','6','7'],ans:1,tip:'Resta 4 a ambos lados: 2x = 10; divide entre 2: x = 5.'},
+    {q:'Un producto cuesta $180.000 con el 20% de descuento. ¿Cuál era el precio original?',opts:['$200.000','$210.000','$225.000','$216.000'],ans:2,tip:'Si $180.000 es el 80% del precio, el original = 180.000 ÷ 0.8 = $225.000.'},
+    {q:'¿Cuál es la mediana de: 8, 3, 12, 5, 7?',opts:['7','8','5','3'],ans:0,tip:'Ordenados: 3,5,7,8,12 → el valor del centro es 7.'},
+    {q:'Una tienda tiene 3 camisas rojas por cada 5 azules. Si hay 40 azules, ¿cuántas rojas hay?',opts:['24','22','20','18'],ans:0,tip:'Relación 3:5. Si azules=40, rojas = (3/5)×40 = 24.'},
+    {q:'¿Cuánto es el 35% de 200?',opts:['65','70','75','80'],ans:1,tip:'35% de 200 = 0.35 × 200 = 70.'},
+  ],
+  comunicacion:[
+    {q:'¿Cuál oración está correctamente escrita?',opts:['Hubieron muchos errores','Hubieron varios cambios','Hubo varias modificaciones','Havía muchas personas'],ans:2,tip:'"Haber" como verbo impersonal siempre va en singular: hubo, había.'},
+    {q:'¿Cuál es el tipo de texto que argumenta una postura personal y usa primera persona?',opts:['Crónica','Artículo científico','Ensayo','Noticia'],ans:2,tip:'El ensayo es el género argumentativo por excelencia, con libertad de estilo.'},
+    {q:'Elige el antónimo de "prolijo":',opts:['Detallado','Breve','Extenso','Minucioso'],ans:1,tip:'Prolijo = muy detallado o extenso. Su antónimo es breve o conciso.'},
+    {q:'¿Qué recurso usa un escritor al decir "el tiempo es oro"?',opts:['Símil','Metáfora','Hipérbole','Onomatopeya'],ans:1,tip:'La metáfora identifica dos conceptos sin usar "como". El símil usaría "como el oro".'},
+    {q:'En la redacción de un texto argumentativo, el párrafo de conclusión debe:',opts:['Presentar nuevos argumentos','Resumir y reforzar la tesis planteada','Contraargumentar la idea central','Plantear una pregunta sin responder'],ans:1,tip:'La conclusión cierra el texto retomando y reafirmando la tesis central.'},
+  ],
+  ciudadanas:[
+    {q:'¿Cuál mecanismo permite a los ciudadanos impugnar leyes que violen la Constitución?',opts:['Tutela','Acción de inconstitucionalidad','Acción popular','Habeas corpus'],ans:1,tip:'La demanda de inconstitucionalidad permite que ciudadanos cuestionen leyes ante la Corte Constitucional.'},
+    {q:'La Constitución Política de Colombia fue promulgada en:',opts:['1886','1948','1991','2000'],ans:2,tip:'La actual Constitución fue aprobada por la Asamblea Nacional Constituyente en 1991.'},
+    {q:'¿Qué tipo de Estado es Colombia según la Constitución?',opts:['Monarquía constitucional','Estado unitario, social de derecho','Estado federal','República parlamentaria'],ans:1,tip:'Art. 1: Colombia es un Estado Social de Derecho, organizado como república unitaria.'},
+    {q:'El mecanismo de participación que permite a los ciudadanos revocar el mandato de un alcalde es:',opts:['Referendo','Plebiscito','Revocatoria del mandato','Iniciativa legislativa'],ans:2,tip:'La revocatoria del mandato permite destituir gobernadores y alcaldes mediante voto popular.'},
+    {q:'¿Cuál es la función principal de la Defensoría del Pueblo?',opts:['Legislar','Proteger los derechos humanos y el Derecho Internacional Humanitario','Juzgar delitos','Controlar el gasto público'],ans:1,tip:'La Defensoría vela por la promoción y protección de derechos humanos en Colombia.'},
+  ],
+  ingles:[
+    {q:'Choose the correct form:\n"By the time she arrived, we ___ dinner."',opts:['have finished','had finished','finished','were finishing'],ans:1,tip:'Past Perfect (had + past participle) for actions completed before another past action.'},
+    {q:'What is the meaning of "comprehensive"?',opts:['brief','difficult','covering all aspects','confusing'],ans:2,tip:'Comprehensive = complete, including everything that is relevant.'},
+    {q:'Select the correct preposition:\n"She is responsible ___ the project."',opts:['of','about','for','at'],ans:2,tip:'"Responsible for" is the correct prepositional phrase in English.'},
+    {q:'"If I were you, I ___ study harder." The correct form is:',opts:['will','would','am going to','shall'],ans:1,tip:'Second conditional uses "would" for hypothetical present/future situations.'},
+    {q:'Identify the synonym of "abundant":',opts:['scarce','plentiful','difficult','ancient'],ans:1,tip:'Abundant = plentiful = in large quantities. Antonym: scarce.'},
+  ],
+  analisis_ec:[
+    {q:'¿Qué estudia la microeconomía?',opts:['El comportamiento de economías nacionales','Las decisiones de consumidores y empresas individuales','Las políticas de comercio internacional','La inflación global'],ans:1,tip:'La microeconomía analiza agentes económicos individuales: hogares y firmas.'},
+    {q:'Si el precio de un bien sube y su demanda cae, se está cumpliendo:',opts:['La ley de oferta','La ley de demanda','El equilibrio de Nash','El efecto ingreso'],ans:1,tip:'La ley de demanda establece una relación inversa entre precio y cantidad demandada.'},
+    {q:'¿Qué es el PIB?',opts:['La deuda pública de un país','El valor total de bienes y servicios producidos en un país en un periodo','Las exportaciones netas de una economía','El nivel de precios general'],ans:1,tip:'El Producto Interno Bruto mide el valor de mercado de la producción de un país.'},
+  ],
+  invest_jur:[
+    {q:'¿Qué es la jurisprudencia?',opts:['El conjunto de leyes de un país','Las decisiones reiteradas de los tribunales que sirven de precedente','La rama del derecho que regula contratos','El código penal vigente'],ans:1,tip:'La jurisprudencia es el conjunto de fallos judiciales que crean doctrina legal.'},
+    {q:'En Colombia, el principio de legalidad significa que:',opts:['Solo puede sancionarse lo que está previamente definido como delito por ley','Los jueces pueden crear delitos según su criterio','Las penas son fijas e inmutables','El Estado actúa sin control jurídico'],ans:0,tip:'Nullum crimen, nulla poena sine lege: no hay crimen ni pena sin ley previa.'},
+    {q:'¿Cuál es la jerarquía normativa más alta en Colombia?',opts:['La ley ordinaria','Los decretos presidenciales','La Constitución Política','Los tratados de libre comercio'],ans:2,tip:'La Constitución de 1991 es la norma de normas, superior a todas las demás.'},
+  ],
+  psicologia:[
+    {q:'¿Cuál teoría del aprendizaje se basa en el condicionamiento operante?',opts:['Psicoanálisis de Freud','Conductismo de Skinner','Humanismo de Maslow','Cognitivismo de Piaget'],ans:1,tip:'Skinner desarrolló el condicionamiento operante basado en refuerzo y castigo.'},
+    {q:'El DSM-5 es:',opts:['Un fármaco antidepresivo','Un manual de diagnóstico de trastornos mentales','Un cuestionario de personalidad','Un tratado de psicología positiva'],ans:1,tip:'El DSM-5 (Manual Diagnóstico y Estadístico de Trastornos Mentales) es la principal guía diagnóstica en psicología clínica.'},
+    {q:'La jerarquía de necesidades de Maslow ubica en la cúspide:',opts:['Seguridad física','Amor y pertenencia','Autorrealización','Necesidades fisiológicas'],ans:2,tip:'La autorrealización es el nivel más alto de la pirámide de Maslow.'},
+  ],
+  pensam_cient:[
+    {q:'¿Cuál es el primer paso del método científico?',opts:['Experimentar','Formular hipótesis','Observar y plantear el problema','Publicar resultados'],ans:2,tip:'El método científico comienza con la observación y definición del problema a estudiar.'},
+    {q:'Una hipótesis científica debe ser:',opts:['Irrefutable y definitiva','Verificable y falsable','Basada solo en intuición','Imposible de comprobar'],ans:1,tip:'Popper estableció que una hipótesis científica válida debe poder ser refutada (falsabilidad).'},
+    {q:'En física, la segunda ley de Newton establece que:',opts:['Todo cuerpo tiende al reposo','La fuerza es igual a la masa por la aceleración','La velocidad es constante','Los cuerpos se atraen gravitacionalmente'],ans:1,tip:'F = m·a es la segunda ley de Newton: la fuerza neta sobre un cuerpo produce aceleración proporcional.'},
+  ],
+  info_contable:[
+    {q:'¿Qué registra el balance general de una empresa?',opts:['Los ingresos y gastos del periodo','Los activos, pasivos y patrimonio en un momento','El flujo de efectivo mensual','Las ventas anuales acumuladas'],ans:1,tip:'El balance general es un estado financiero que muestra la situación patrimonial en una fecha determinada.'},
+    {q:'La ecuación contable fundamental es:',opts:['Ingresos - Gastos = Utilidad','Activo = Pasivo + Patrimonio','Ventas - Costos = Margen','Activo - Pasivo = Capital de trabajo'],ans:1,tip:'La ecuación contable básica: Activo = Pasivo + Patrimonio es el fundamento de la partida doble.'},
+    {q:'¿Qué es la depreciación?',opts:['El aumento del valor de un activo','La distribución del costo de un activo en su vida útil','El impuesto sobre la renta','El inventario de mercancías'],ans:1,tip:'La depreciación distribuye el costo de activos fijos a lo largo de su vida útil.'},
+  ],
+  promo_salud:[
+    {q:'La Organización Mundial de la Salud define la salud como:',opts:['Ausencia de enfermedad','Estado de completo bienestar físico, mental y social','Capacidad para trabajar sin limitaciones','Longevidad y ausencia de dolor'],ans:1,tip:'La OMS definió salud en 1948 como bienestar integral, no solo ausencia de enfermedad.'},
+    {q:'¿Cuál es una estrategia de promoción de la salud?',opts:['Prescribir antibióticos preventivamente','Fomentar hábitos saludables y entornos seguros','Solo tratar enfermedades crónicas','Prohibir alimentos procesados por ley'],ans:1,tip:'La promoción de salud trabaja en determinantes sociales y estilos de vida antes de que aparezca la enfermedad.'},
+    {q:'La vacunación es un ejemplo de:',opts:['Prevención terciaria','Prevención primaria','Prevención secundaria','Rehabilitación'],ans:1,tip:'La prevención primaria actúa antes de que aparezca la enfermedad, como las vacunas.'},
+  ],
+};
+// Pad modules that don't have questions with generic ones
+Object.keys(MODULES).forEach(id=>{
+  if(!QUESTIONS[id]){
+    QUESTIONS[id]=[
+      {q:`Pregunta de práctica — ${MODULES[id].name}\n¿Cuál de las siguientes opciones es más relevante para este módulo?`,opts:['Opción A: concepto básico del área','Opción B: concepto avanzado del área','Opción C: concepto de otra disciplina','Opción D: definición errónea'],ans:0,tip:`Familiarízate con los marcos de referencia del ICFES para ${MODULES[id].name}.`},
+      {q:`En el módulo ${MODULES[id].name}, ¿qué competencia se evalúa principalmente?`,opts:['Memorización de datos','Aplicación de conocimientos en contexto','Solo cálculo matemático','Redacción formal'],ans:1,tip:'Las Saber Pro evalúan competencias en contexto, no solo memorización.'},
+      {q:`¿Cuál es el propósito de evaluar ${MODULES[id].name} en las Saber Pro?`,opts:['Clasificar a los estudiantes por ingreso','Verificar el desarrollo de competencias profesionales','Seleccionar para posgrados','Medir conocimiento factual exclusivamente'],ans:1,tip:'Las Saber Pro buscan medir competencias que se desarrollan a lo largo del pregrado.'},
+    ];
+  }
+});
+
+const DAYS = ['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+const INTENSITY = {
+  superintensivo:{ label:'Superintensivo', desc:'No trabajas ni estudias — dedicación completa', hours:[6,8], badge:'#FCEBEB', badgeText:'#A32D2D' },
+  intensivo:     { label:'Intensivo',      desc:'Trabajas o estudias — tiempo limitado',         hours:[3,5], badge:'#FAECE7', badgeText:'#993C1D' },
+  moderado:      { label:'Moderado',       desc:'Trabajo/estudio de medio tiempo',                hours:[1.5,3], badge:'#FAEEDA', badgeText:'#BA7517' },
+  basico:        { label:'Básico',         desc:'Solo repaso — sin énfasis alto',                 hours:[0.5,1.5], badge:'#E1F5EE', badgeText:'#085041' },
+};
+
+// ═══════════════════════════════════════════
+// FIREBASE STATE
+// ═══════════════════════════════════════════
+let fbApp=null, fbAuth=null, fbDb=null;
+let currentUser=null, userData=null;
+let setupStep=0, setupData={};
+let evalState={modIdx:0,qIdx:0,answers:{},answered:false};
+let activeTab='plan';
+let selectedModules=[];
+
+function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v));}catch(e){return null;}}
+
+// ─── Firebase Init ───
+function initFirebase(cfg){
+  try{
+    const {initializeApp:ia}=window._fba||{};
+    fbApp=initializeApp(cfg);
+    fbAuth=getAuth(fbApp);
+    fbDb=getFirestore(fbApp);
+    ls('sp_fbcfg',cfg);
+    document.getElementById('fb-status-text').textContent='Conectado';
+    document.getElementById('fb-status-text').style.color='var(--primary)';
+    document.getElementById('fb-badge').style.display='inline-block';
+    setupAuthListener();
+    return true;
+  }catch(e){
+    console.error('Firebase init error',e);
+    return false;
+  }
+}
+
+function setupAuthListener(){
+  if(!fbAuth) return;
+  onAuthStateChanged(fbAuth, async user=>{
+    if(user){
+      currentUser={uid:user.uid,email:user.email,name:user.displayName||user.email.split('@')[0]};
+      userData=await loadUserData(user.uid);
+      if(!userData||!userData.setup) startSetup();
+      else loadDashboard();
+    } else {
+      currentUser=null;userData=null;
+      showScreen('screen-auth');
+    }
+  });
+}
+
+async function loadUserData(uid){
+  if(!fbDb) return ls('sp_local_'+uid);
+  try{
+    const snap=await getDoc(doc(fbDb,'users',uid));
+    return snap.exists()?snap.data():null;
+  }catch(e){ return ls('sp_local_'+uid); }
+}
+
+async function saveUserData(data){
+  userData=data;
+  if(fbDb&&currentUser){
+    try{ await setDoc(doc(fbDb,'users',currentUser.uid),data,{merge:true}); return; }
+    catch(e){}
+  }
+  if(currentUser) ls('sp_local_'+currentUser.uid, data);
+}
+
+// ─── Startup: load saved Firebase config ───
+(function init(){
+  const cfg=ls('sp_fbcfg');
+  if(cfg&&cfg.apiKey){
+    document.getElementById('cfg-apikey').value=cfg.apiKey;
+    document.getElementById('cfg-authdomain').value=cfg.authDomain||'';
+    document.getElementById('cfg-projectid').value=cfg.projectId||'';
+    document.getElementById('cfg-appid').value=cfg.appId||'';
+    try{ initFirebase(cfg); } catch(e){ fallbackLocalMode(); }
+  } else { fallbackLocalMode(); }
+})();
+
+function fallbackLocalMode(){
+  // Local-only mode: simulate auth from localStorage
+  const sess=ls('sp_session');
+  if(sess){
+    currentUser=sess;
+    loadUserData(sess.uid).then(d=>{
+      userData=d;
+      if(!d||!d.setup) startSetup();
+      else loadDashboard();
+    });
+  }
+}
+
+window.saveFirebaseConfig=function(){
+  const cfg={
+    apiKey:document.getElementById('cfg-apikey').value.trim(),
+    authDomain:document.getElementById('cfg-authdomain').value.trim(),
+    projectId:document.getElementById('cfg-projectid').value.trim(),
+    appId:document.getElementById('cfg-appid').value.trim(),
+    storageBucket:'',messagingSenderId:'',
+  };
+  const msgEl=document.getElementById('cfg-msg');
+  if(!cfg.apiKey||!cfg.authDomain||!cfg.projectId){
+    msgEl.className='msg err';msgEl.textContent='Completa al menos API Key, Auth Domain y Project ID.';return;
+  }
+  const ok=initFirebase(cfg);
+  if(ok){ msgEl.className='msg ok';msgEl.textContent='¡Firebase conectado! Crea tu cuenta o inicia sesión.'; }
+  else { msgEl.className='msg err';msgEl.textContent='Error al conectar. Verifica las credenciales.'; }
+};
+
+// ─── Auth ───
+window.switchAuth=function(tab){
+  document.querySelectorAll('.tsw-btn').forEach((b,i)=>b.classList.toggle('active',(i===0&&tab==='login')||(i===1&&tab==='register')));
+  document.getElementById('form-login').style.display=tab==='login'?'':'none';
+  document.getElementById('form-register').style.display=tab==='register'?'':'none';
+};
+
+window.doRegister=async function(){
+  const name=document.getElementById('reg-name').value.trim();
+  const email=document.getElementById('reg-email').value.trim().toLowerCase();
+  const pass=document.getElementById('reg-pass').value;
+  const pass2=document.getElementById('reg-pass2').value;
+  const msg=document.getElementById('msg-register');
+  msg.className='msg';msg.style.display='none';
+  if(!name||!email||!pass){msg.className='msg err';msg.style.display='block';msg.textContent='Completa todos los campos.';return;}
+  if(pass.length<6){msg.className='msg err';msg.style.display='block';msg.textContent='La contraseña debe tener al menos 6 caracteres.';return;}
+  if(pass!==pass2){msg.className='msg err';msg.style.display='block';msg.textContent='Las contraseñas no coinciden.';return;}
+  const btn=document.getElementById('btn-register');btn.disabled=true;btn.textContent='Creando cuenta...';
+  try{
+    if(fbAuth){
+      const cred=await createUserWithEmailAndPassword(fbAuth,email,pass);
+      await updateProfile(cred.user,{displayName:name});
+    } else {
+      // local mode
+      const users=ls('sp_users')||{};
+      if(users[email]){msg.className='msg err';msg.style.display='block';msg.textContent='Ya existe una cuenta con ese correo.';btn.disabled=false;btn.textContent='Crear cuenta';return;}
+      const uid='local_'+Date.now();
+      users[email]={uid,name,email,pass};
+      ls('sp_users',users);
+      currentUser={uid,email,name};
+      ls('sp_session',currentUser);
+      startSetup();return;
+    }
+  }catch(e){
+    msg.className='msg err';msg.style.display='block';
+    msg.textContent=e.code==='auth/email-already-in-use'?'Ya existe una cuenta con ese correo.':`Error: ${e.message}`;
+  }finally{btn.disabled=false;btn.textContent='Crear cuenta';}
+};
+
+window.doLogin=async function(){
+  const email=document.getElementById('login-email').value.trim().toLowerCase();
+  const pass=document.getElementById('login-pass').value;
+  const msg=document.getElementById('msg-login');
+  msg.className='msg';msg.style.display='none';
+  if(!email||!pass){msg.className='msg err';msg.style.display='block';msg.textContent='Ingresa correo y contraseña.';return;}
+  const btn=document.getElementById('btn-login');btn.disabled=true;btn.textContent='Ingresando...';
+  try{
+    if(fbAuth){
+      await signInWithEmailAndPassword(fbAuth,email,pass);
+    }else{
+      const users=ls('sp_users')||{};
+      if(!users[email]||users[email].pass!==pass){msg.className='msg err';msg.style.display='block';msg.textContent='Correo o contraseña incorrectos.';return;}
+      currentUser=users[email];
+      ls('sp_session',currentUser);
+      const d=await loadUserData(currentUser.uid);
+      userData=d;
+      if(!d||!d.setup) startSetup(); else loadDashboard();
+    }
+  }catch(e){
+    msg.className='msg err';msg.style.display='block';
+    msg.textContent=e.code==='auth/invalid-credential'?'Correo o contraseña incorrectos.':`Error: ${e.message}`;
+  }finally{btn.disabled=false;btn.textContent='Ingresar';}
+};
+
+window.doLogout=async function(){
+  if(fbAuth) try{await signOut(fbAuth);}catch(e){}
+  ls('sp_session',null);
+  currentUser=null;userData=null;
+  showScreen('screen-auth');
+  document.getElementById('topbar').style.display='none';
+};
+
+// ─── Screen Management ───
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const showTop=id!=='screen-auth';
+  document.getElementById('topbar').style.display=showTop?'flex':'none';
+}
+
+// ═══════════════════════════════════════════
+// SETUP WIZARD
+// ═══════════════════════════════════════════
+const SETUP_TOTAL=6;
+function startSetup(){
+  setupStep=0;setupData={};
+  showScreen('screen-setup');
+  renderSetup();
+}
+
+function renderSetup(){
+  const bar=document.getElementById('steps-bar');
+  bar.innerHTML=Array.from({length:SETUP_TOTAL},(_,i)=>`<div class="step-seg ${i<setupStep?'done':i===setupStep?'active':''}"></div>`).join('');
+  const body=document.getElementById('setup-body');
+  const titles=['📅 Fecha del examen','🚀 Inicio de estudio','📆 Días disponibles','⏱️ Horas por día','🎯 Tipo de intensidad','📚 Módulos de interés'];
+  const descs=[
+    'Ingresa la fecha en que presentarás el examen Saber Pro.',
+    'Indica desde cuándo puedes comenzar a prepararte.',
+    'Selecciona los días de la semana en que puedes estudiar.',
+    'Define cuántas horas diarias dedicarás al estudio.',
+    'Elige el nivel de intensidad según tu situación actual.',
+    'Selecciona los módulos que necesitas preparar (genéricos + específicos de tu carrera).',
+  ];
+  body.innerHTML=`<div class="setup-head"><h2>${titles[setupStep]}</h2><p>${descs[setupStep]}</p></div><div id="setup-inner"></div><div class="btn-row" id="setup-btns"></div>`;
+  renderSetupStep();
+}
+
+function renderSetupStep(){
+  const inner=document.getElementById('setup-inner');
+  const btns=document.getElementById('setup-btns');
+  const back=setupStep>0?`<button class="btn-sec" onclick="setupBack()">← Atrás</button>`:'';
+  const next=`<button class="btn-main" onclick="setupNext()">${setupStep===SETUP_TOTAL-1?'¡Comenzar!':'Continuar →'}</button>`;
+  btns.innerHTML=back+next;
+
+  if(setupStep===0){
+    inner.innerHTML=`<div class="fg"><label>Fecha del examen</label><input type="date" id="s0" value="${setupData.examDate||''}" min="${new Date().toISOString().split('T')[0]}" /></div>`;
+  } else if(setupStep===1){
+    inner.innerHTML=`<div class="fg"><label>Fecha de inicio</label><input type="date" id="s1" value="${setupData.startDate||''}" min="${new Date().toISOString().split('T')[0]}" /></div>`;
+  } else if(setupStep===2){
+    const sel=setupData.days||[];
+    inner.innerHTML=`<div class="day-grid">${DAYS.map((d,i)=>`<button class="day-btn ${sel.includes(i)?'sel':''}" onclick="toggleDay(${i})">${d}</button>`).join('')}</div><p style="font-size:12px;color:var(--muted);margin-top:8px">Selecciona al menos un día</p>`;
+  } else if(setupStep===3){
+    const h=setupData.hours||2;
+    inner.innerHTML=`<div class="slider-row"><label>Horas/día</label><input type="range" min="1" max="10" step="0.5" value="${h}" oninput="document.getElementById('hval').textContent=this.value+'h';setupData.hours=parseFloat(this.value)" /><span class="slider-val" id="hval">${h}h</span></div>
+    <div class="tip"><strong>📊 Referencia:</strong> 1-1.5h = plan básico · 1.5-3h = moderado · 3-5h = intensivo · 5h+ = superintensivo</div>`;
+  } else if(setupStep===4){
+    inner.innerHTML=`<div class="intensity-cards">${Object.entries(INTENSITY).map(([k,v])=>`<div class="ic-card ${setupData.intensity===k?'sel':''}" onclick="selectIntensity('${k}')"><h4 style="color:${v.badgeText}">${v.label}</h4><p>${v.desc}</p><small style="color:var(--muted)">${v.hours[0]}-${v.hours[1]}h/día</small></div>`).join('')}</div>`;
+  } else if(setupStep===5){
+    const sel=setupData.modules||[];
+    const gen=Object.values(MODULES).filter(m=>m.type==='gen');
+    const esp=Object.values(MODULES).filter(m=>m.type==='esp');
+    inner.innerHTML=`<div class="section-title">Módulos genéricos (evalúan todos los estudiantes)</div>
+    <div class="mod-grid">${gen.map(m=>`<div class="mod-card ${sel.includes(m.id)?'sel':''}" onclick="toggleMod('${m.id}')"><div class="mod-cb"></div><div class="mod-info"><span class="tag-gen">Genérico</span><h5>${m.name}</h5><span>${m.desc}</span></div></div>`).join('')}</div>
+    <div class="section-title">Módulos específicos (según tu programa)</div>
+    <div class="mod-grid">${esp.map(m=>`<div class="mod-card ${sel.includes(m.id)?'sel':''}" onclick="toggleMod('${m.id}')"><div class="mod-cb"></div><div class="mod-info"><span class="tag-esp">Específico</span><h5>${m.name}</h5><span>${m.desc}</span></div></div>`).join('')}</div>`;
+  }
+}
+
+window.toggleDay=function(i){
+  if(!setupData.days)setupData.days=[];
+  const x=setupData.days.indexOf(i);
+  if(x>=0)setupData.days.splice(x,1);else setupData.days.push(i);
+  renderSetupStep();
+};
+window.selectIntensity=function(k){setupData.intensity=k;renderSetupStep();};
+window.toggleMod=function(id){
+  if(!setupData.modules)setupData.modules=[];
+  const x=setupData.modules.indexOf(id);
+  if(x>=0)setupData.modules.splice(x,1);else setupData.modules.push(id);
+  renderSetupStep();
+};
+window.setupBack=function(){setupStep--;renderSetup();};
+window.setupNext=function(){
+  if(setupStep===0){const v=document.getElementById('s0').value;if(!v)return alert('Ingresa la fecha del examen.');setupData.examDate=v;}
+  else if(setupStep===1){const v=document.getElementById('s1').value;if(!v)return alert('Ingresa la fecha de inicio.');if(v>=setupData.examDate)return alert('El inicio debe ser antes del examen.');setupData.startDate=v;}
+  else if(setupStep===2){if(!setupData.days||!setupData.days.length)return alert('Selecciona al menos un día.');}
+  else if(setupStep===3){if(!setupData.hours)setupData.hours=2;}
+  else if(setupStep===4){if(!setupData.intensity)return alert('Selecciona una intensidad.');}
+  else if(setupStep===5){if(!setupData.modules||!setupData.modules.length)return alert('Selecciona al menos un módulo.');}
+  if(setupStep<SETUP_TOTAL-1){setupStep++;renderSetup();}
+  else{finalizeSetup();}
+};
+async function finalizeSetup(){
+  selectedModules=setupData.modules||Object.keys(MODULES).slice(0,5);
+  const data={setup:true,...setupData,name:currentUser.name,scores:{},completedItems:{},createdAt:new Date().toISOString()};
+  await saveUserData(data);
+  loadDashboard();
+}
+
+// ═══════════════════════════════════════════
+// DASHBOARD
+// ═══════════════════════════════════════════
+function daysUntil(d){const n=new Date();n.setHours(0,0,0,0);return Math.max(0,Math.round((new Date(d+'T12:00:00')-n)/(86400000)));}
+function getIntLabel(k){return INTENSITY[k]?.label||k;}
+function getBadge(k){return INTENSITY[k]||INTENSITY.basico;}
+
+async function loadDashboard(){
+  if(!userData)return;
+  selectedModules=userData.modules||Object.keys(MODULES).slice(0,5);
+  showScreen('screen-dash');
+  const initials=(currentUser.name||'U').split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
+  document.getElementById('top-avatar').textContent=initials;
+  const days=daysUntil(userData.examDate||new Date().toISOString().split('T')[0]);
+  document.getElementById('dash-title').textContent=`Hola, ${currentUser.name.split(' ')[0]} 👋`;
+  document.getElementById('dash-sub').textContent=`${days} días para tu examen Saber Pro`;
+  const scores=userData.scores||{};
+  const vals=Object.values(scores);
+  const avg=vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length):null;
+  const completed=Object.values(userData.completedItems||{}).filter(Boolean).length;
+  const simCount=(userData.simulacros||[]).length;
+  const lastSim=simCount?(userData.simulacros[simCount-1].avg)+'%':'–';
+  document.getElementById('stats-grid').innerHTML=`
+    <div class="stat"><div class="sl">Días restantes</div><div class="sv">${days}</div><div class="sb">${days<30?'¡Últimas semanas!':'Buen tiempo'}</div></div>
+    <div class="stat"><div class="sl">Plan</div><div class="sv" style="font-size:13px;margin-top:4px">${getIntLabel(userData.intensity)}</div></div>
+    <div class="stat"><div class="sl">Diagnóstico</div><div class="sv">${avg!==null?avg+'%':'–'}</div><div class="sb">${avg!==null?(avg>=70?'Excelente':avg>=50?'Regular':'Reforzar'):''}</div></div>
+    <div class="stat"><div class="sl">Simulacros</div><div class="sv">${simCount}</div><div class="sb">Último: ${lastSim}</div></div>`;
+  renderPlan();
+  renderEval();
+  renderResults();
+  renderProfile();
+}
+
+window.switchTab=function(name){
+  activeTab=name;
+  document.querySelectorAll('.dn-btn').forEach(b=>b.classList.remove('active'));
+  const map={plan:0,eval:1,simulacro:2,results:3,profile:4};
+  const allBtns=document.querySelectorAll('.dn-btn');
+  if(allBtns[map[name]])allBtns[map[name]].classList.add('active');
+  document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  if(name==='simulacro')renderSimulacro();
+};
+
+// ─── EVAL ───
+function renderEval(){
+  const el=document.getElementById('tab-eval');
+  const scores=userData.scores||{};
+  const mods=selectedModules.filter(id=>MODULES[id]);
+  const allDone=mods.every(id=>scores[id]!==undefined);
+  if(allDone){
+    el.innerHTML=`<div class="tip"><strong>✅ Diagnóstico completo.</strong> Revisaste todos tus módulos seleccionados. Ve a "Resultados" para ver tu análisis detallado.</div>
+    <button class="btn-main" style="border:none;cursor:pointer;padding:12px 24px;font-size:14px;font-weight:700" onclick="resetEval()">🔄 Repetir diagnóstico</button>`;
+    return;
+  }
+  evalState={modIdx:0,qIdx:0,answers:{},answered:false};
+  while(evalState.modIdx<mods.length&&scores[mods[evalState.modIdx]]!==undefined)evalState.modIdx++;
+  el.innerHTML=`<div id="eval-inner"></div>`;
+  renderQuestion(mods);
+}
+window.resetEval=async function(){
+  userData.scores={};
+  await saveUserData(userData);
+  renderEval();renderResults();loadDashboard();
+};
+
+function renderQuestion(mods){
+  if(!mods)mods=selectedModules.filter(id=>MODULES[id]);
+  const modId=mods[evalState.modIdx];
+  if(!modId||!MODULES[modId]){finishAllEval(mods);return;}
+  const mod=MODULES[modId];
+  const qs=QUESTIONS[modId]||[];
+  const q=qs[evalState.qIdx];
+  if(!q){finishModEval(mods);return;}
+  const total=mods.reduce((a,id)=>(QUESTIONS[id]||[]).length+a,0);
+  const done=mods.slice(0,evalState.modIdx).reduce((a,id)=>(QUESTIONS[id]||[]).length+a,0)+evalState.qIdx;
+  const pct=total>0?Math.round((done/total)*100):0;
+  const el=document.getElementById('eval-inner');
+  if(!el)return;
+  el.innerHTML=`<div class="eval-prog">
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:4px"><span>${done+1} / ${total}</span><span>${pct}%</span></div>
+    <div class="eval-prog-bar"><div class="eval-prog-fill" style="width:${pct}%"></div></div>
+  </div>
+  <div class="q-card">
+    <div class="q-area-tag" style="color:${mod.color}">${mod.name}</div>
+    <div class="q-text">${q.q}</div>
+    <div class="opts">${q.opts.map((o,i)=>`<button class="opt" id="opt${i}" onclick="selectOpt(${i})"><span class="opt-letter">${['A','B','C','D'][i]}</span>${o}</button>`).join('')}</div>
+    <div class="feedback-box" id="fb-box"></div>
+  </div>
+  <div class="nav-row">
+    <button class="btn-skip" onclick="skipQ()">Omitir</button>
+    <button class="btn-next" id="btn-nxt" disabled onclick="nextQ()">Siguiente →</button>
+  </div>`;
+}
+
+window.selectOpt=function(i){
+  if(evalState.answered)return;
+  evalState.answered=true;
+  const mods=selectedModules.filter(id=>MODULES[id]);
+  const modId=mods[evalState.modIdx];
+  const q=(QUESTIONS[modId]||[])[evalState.qIdx];
+  if(!q)return;
+  const correct=i===q.ans;
+  if(!evalState.answers[modId])evalState.answers[modId]=[];
+  evalState.answers[modId].push(correct?1:0);
+  document.querySelectorAll('.opt').forEach((b,idx)=>{
+    if(idx===q.ans)b.classList.add('correct');
+    else if(idx===i&&!correct)b.classList.add('wrong');
+  });
+  const fb=document.getElementById('fb-box');
+  fb.style.display='block';
+  fb.style.background=correct?'var(--primary-light)':'var(--danger-light)';
+  fb.style.color=correct?'var(--primary-dark)':'var(--danger)';
+  fb.innerHTML=`<strong>${correct?'¡Correcto!':'Incorrecto.'}</strong> ${q.tip}`;
+  document.getElementById('btn-nxt').disabled=false;
+};
+window.skipQ=function(){
+  const mods=selectedModules.filter(id=>MODULES[id]);
+  const modId=mods[evalState.modIdx];
+  if(!evalState.answers[modId])evalState.answers[modId]=[];
+  evalState.answers[modId].push(0);
+  evalState.answered=false;
+  advanceQ(mods);
+};
+window.nextQ=function(){evalState.answered=false;advanceQ(selectedModules.filter(id=>MODULES[id]));};
+function advanceQ(mods){
+  const modId=mods[evalState.modIdx];
+  evalState.qIdx++;
+  if(evalState.qIdx>=(QUESTIONS[modId]||[]).length)finishModEval(mods);
+  else renderQuestion(mods);
+}
+async function finishModEval(mods){
+  const modId=mods[evalState.modIdx];
+  const ans=evalState.answers[modId]||[];
+  const score=ans.length?Math.round((ans.reduce((a,b)=>a+b,0)/ans.length)*100):0;
+  userData.scores[modId]=score;
+  await saveUserData(userData);
+  evalState.modIdx++;evalState.qIdx=0;
+  if(evalState.modIdx>=mods.length){finishAllEval(mods);return;}
+  const el=document.getElementById('eval-inner');
+  if(!el)return;
+  const mod=MODULES[modId];
+  const next=MODULES[mods[evalState.modIdx]];
+  el.innerHTML=`<div class="tip"><strong>Módulo completado: ${mod.name}</strong><br>Tu puntaje: <strong style="color:${score>=70?'var(--primary)':score>=50?'var(--warn)':'var(--danger)'}">${score}%</strong><br>Siguiente: <strong>${next.name}</strong></div>
+  <button class="btn-main" style="border:none;cursor:pointer;padding:12px 24px;font-size:14px;font-weight:700;margin-top:10px" onclick="continueEval()">Continuar →</button>`;
+  renderResults();loadDashboard();
+}
+window.continueEval=function(){renderQuestion(selectedModules.filter(id=>MODULES[id]));};
+async function finishAllEval(mods){
+  await saveUserData(userData);
+  const el=document.getElementById('eval-inner');if(!el)return;
+  const scores=userData.scores||{};
+  const vals=mods.map(id=>scores[id]).filter(s=>s!==undefined);
+  const avg=vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length):0;
+  el.innerHTML=`<div class="tip"><strong>🎉 ¡Diagnóstico completo!</strong><br>Puntaje promedio: <strong style="font-size:18px">${avg}%</strong><br>Ve a tu plan de estudio para ver las recomendaciones personalizadas.</div>`;
+  renderResults();renderPlan();loadDashboard();
+}
+
+// ─── RESULTS ───
+function renderResults(){
+  const el=document.getElementById('tab-results');
+  const scores=userData.scores||{};
+  const mods=selectedModules.filter(id=>MODULES[id]&&scores[id]!==undefined);
+  if(!mods.length){el.innerHTML=`<div class="empty"><div class="ei">📊</div>Completa el diagnóstico para ver tus resultados.</div>`;return;}
+  const avg=Math.round(mods.map(id=>scores[id]).reduce((a,b)=>a+b,0)/mods.length);
+  const weak=mods.filter(id=>scores[id]<60).map(id=>MODULES[id].name);
+  const strong=mods.filter(id=>scores[id]>=70).map(id=>MODULES[id].name);
+  let html=`<div class="tip"><strong>Promedio general: ${avg}%</strong> · Plan recomendado: <strong>${getIntLabel(userData.intensity)}</strong></div>`;
+  html+=mods.map(id=>{
+    const s=scores[id];const m=MODULES[id];
+    const col=s>=70?'var(--primary)':s>=50?'var(--warn)':'var(--danger)';
+    const lbl=s>=70?'Fortaleza':s>=50?'En proceso':'Área de mejora';
+    return `<div class="area-result"><div class="ar-dot" style="background:${m.color}"></div><div class="ar-name">${m.name}</div><div class="ar-bar"><div class="ar-fill" style="width:${s}%;background:${col}"></div></div><div class="ar-score" style="color:${col}">${s}%</div><div class="ar-label">${lbl}</div></div>`;
+  }).join('');
+  if(weak.length)html+=`<div class="tip" style="border-color:#FAC775;background:var(--warn-light)"><strong>⚠️ Prioriza:</strong> ${weak.join(', ')}</div>`;
+  if(strong.length)html+=`<div class="tip"><strong>✅ Fortalezas:</strong> ${strong.join(', ')}</div>`;
+  el.innerHTML=html;
+}
+
+// ─── PLAN ───
+function renderPlan(){
+  const el=document.getElementById('tab-plan');
+  if(!userData.examDate){el.innerHTML=`<div class="empty"><div class="ei">📅</div>Configura tu perfil primero.</div>`;return;}
+  const scores=userData.scores||{};
+  const mods=selectedModules.filter(id=>MODULES[id]);
+  const days=daysUntil(userData.examDate);
+  const hrs=userData.hours||2;
+  const wdays=(userData.days||[0,1,2,3,4]).map(d=>DAYS[d]);
+  const intKey=userData.intensity||'moderado';
+  const badge=getBadge(intKey);
+  const weeks=Math.max(1,Math.ceil(days/7));
+
+  const weakMods=mods.filter(id=>!scores[id]||scores[id]<60);
+  const midMods=mods.filter(id=>scores[id]&&scores[id]>=60&&scores[id]<80);
+  const strongMods=mods.filter(id=>scores[id]&&scores[id]>=80);
+  const priMods=weakMods.length?weakMods:mods;
+
+  // Build weeks based on intensity
+  let planWeeks=[];
+  const hPerSession=intKey==='superintensivo'?Math.min(hrs,3):intKey==='intensivo'?Math.min(hrs,2):intKey==='moderado'?Math.min(hrs,1.5):1;
+
+  if(intKey==='superintensivo'){
+    planWeeks=[
+      {title:'Semana 1 — Diagnóstico y nivelación',items:[
+        ...priMods.slice(0,3).map(id=>({name:MODULES[id].name,time:`${hPerSession}h`,color:MODULES[id].color})),
+        {name:'Simulacro diagnóstico ICFES',time:`${hrs}h`,color:'#534AB7'}
+      ]},
+      {title:`Semana 2-${Math.max(3,weeks-2)} — Profundización intensa`,items:[
+        ...mods.map(id=>({name:'Práctica avanzada: '+MODULES[id].name,time:`${hPerSession}h`,color:MODULES[id].color})),
+        {name:'Ensayos de tiempo real',time:`${hrs}h`,color:'#888'},
+        {name:'Revisión de errores diaria',time:'1h',color:'#378ADD'}
+      ]},
+      {title:`Semana ${Math.max(4,weeks-1)}-${weeks} — Simulacros y ajuste final`,items:[
+        {name:'Simulacro completo Saber Pro',time:`${hrs}h`,color:'#534AB7'},
+        {name:'Revisión analítica de errores',time:`${Math.max(1,hrs*0.5)}h`,color:'#888'},
+        {name:'Estrategias de presentación',time:'1h',color:'var(--primary)'}
+      ]}
+    ];
+  } else if(intKey==='intensivo'){
+    planWeeks=[
+      {title:'Semana 1-2 — Base y refuerzo',items:[
+        ...priMods.slice(0,3).map(id=>({name:MODULES[id].name,time:`${hPerSession}h`,color:MODULES[id].color})),
+        {name:'Técnicas de comprensión lectora',time:'1h',color:'#1D9E75'}
+      ]},
+      {title:`Semana 3-${Math.max(4,weeks-1)} — Práctica guiada`,items:[
+        ...mods.slice(0,4).map(id=>({name:'Ejercicios: '+MODULES[id].name,time:`${hPerSession}h`,color:MODULES[id].color})),
+        {name:'Mini-simulacro semanal',time:`${hrs}h`,color:'#534AB7'}
+      ]},
+      {title:`Semana ${weeks} — Repaso final`,items:[
+        {name:'Simulacro completo',time:`${hrs}h`,color:'#534AB7'},
+        {name:'Repaso de notas y fórmulas clave',time:'1h',color:'#888'}
+      ]}
+    ];
+  } else if(intKey==='moderado'){
+    planWeeks=[
+      {title:'Fase 1 — Reconocimiento (primeras semanas)',items:[
+        ...mods.slice(0,2).map(id=>({name:'Introducción: '+MODULES[id].name,time:`${hPerSession}h`,color:MODULES[id].color})),
+        {name:'Lectura de guías ICFES',time:'1h',color:'#378ADD'}
+      ]},
+      {title:'Fase 2 — Práctica esencial',items:[
+        ...mods.slice(2,4).map(id=>({name:'Ejercicios: '+MODULES[id].name,time:`${hPerSession}h`,color:MODULES[id].color})),
+        {name:'Prueba de práctica corta',time:'1h',color:'#534AB7'}
+      ]},
+      {title:'Fase 3 — Consolidación',items:[
+        {name:'Repaso general de todos los módulos',time:`${hPerSession}h`,color:'#888'},
+        {name:'Simulacro reducido',time:`${hrs}h`,color:'#534AB7'}
+      ]}
+    ];
+  } else {
+    planWeeks=[
+      {title:'Repaso general',items:[
+        ...mods.slice(0,3).map(id=>({name:'Repaso: '+MODULES[id].name,time:'1h',color:MODULES[id].color}))
+      ]},
+      {title:'Práctica puntual',items:[
+        ...mods.slice(0,2).map(id=>({name:'Ejercicios de práctica: '+MODULES[id].name,time:'1h',color:MODULES[id].color})),
+        {name:'Revisión de guías oficiales ICFES',time:'30min',color:'#378ADD'}
+      ]}
+    ];
+  }
+
+  const saved=userData.completedItems||{};
+  let html=`<div class="plan-header" style="background:${badge.badge};border:1px solid ${badge.badgeText}33">
+    <span class="plan-badge" style="background:${badge.badge};color:${badge.badgeText};border:1px solid ${badge.badgeText}55">${badge.label}</span>
+    <div style="font-size:16px;font-weight:800;color:${badge.badgeText}">Plan de estudio personalizado</div>
+    <div style="font-size:13px;color:${badge.badgeText}99;margin-top:4px">${days} días · ${wdays.join(', ')} · ${hrs}h/día · ${mods.length} módulos</div>
+  </div>`;
+
+  planWeeks.forEach((w,wi)=>{
+    html+=`<div class="week-block"><div class="week-title">${w.title}</div>`;
+    w.items.forEach((item,ii)=>{
+      const key=`w${wi}i${ii}`;const done=saved[key];
+      html+=`<div class="plan-item"><div class="pi-dot" style="background:${item.color}"></div>
+        <div class="pi-title ${done?'done-txt':''}">${item.name}</div>
+        <div class="pi-time">${item.time}</div>
+        <button class="check-box ${done?'done':''}" onclick="toggleItem('${key}')"></button>
+      </div>`;
+    });
+    html+=`</div>`;
+  });
+
+  html+=`<div class="tip"><strong>💡 Días de estudio:</strong> ${wdays.join(', ')}. Mantén descansos para consolidar el aprendizaje. Los módulos más débiles siempre al inicio de la sesión.</div>`;
+  if(weakMods.length) html+=`<div class="tip" style="border-color:#FAC775;background:var(--warn-light)"><strong>⚠️ Enfoca más tiempo en:</strong> ${weakMods.map(id=>MODULES[id].name).join(', ')}</div>`;
+
+  el.innerHTML=html;
+}
+
+window.toggleItem=async function(key){
+  if(!userData.completedItems)userData.completedItems={};
+  userData.completedItems[key]=!userData.completedItems[key];
+  await saveUserData(userData);
+  renderPlan();loadDashboard();
+};
+
+// ─── SIMULACRO ───
+let simState={running:false,answers:{},startTime:null,timer:null,modIdx:0,qIdx:0,answered:false,mods:[]};
+
+function renderSimulacro(){
+  const el=document.getElementById('tab-simulacro');
+  if(simState.running){renderSimQuestion();return;}
+  const mods=selectedModules.filter(id=>MODULES[id]);
+  const totalQ=mods.reduce((a,id)=>(QUESTIONS[id]||[]).length+a,0);
+  const hist=userData.simulacros||[];
+  let histHtml='';
+  if(hist.length){
+    histHtml=`<div class="section-title">Historial de simulacros</div>`;
+    hist.slice(-5).reverse().forEach((s,i)=>{
+      const col=s.avg>=70?'var(--primary)':s.avg>=50?'var(--warn)':'var(--danger)';
+      histHtml+=`<div class="area-result" style="margin-bottom:8px">
+        <div style="font-size:20px">📝</div>
+        <div class="ar-name">Simulacro ${hist.length-i}</div>
+        <div style="font-size:12px;color:var(--muted)">${new Date(s.date).toLocaleDateString('es-CO')}</div>
+        <div style="font-size:12px;color:var(--muted)">${s.mins}min</div>
+        <div class="ar-score" style="color:${col}">${s.avg}%</div>
+      </div>`;
+    });
+  }
+  el.innerHTML=`<div class="card" style="margin-bottom:16px">
+    <div style="font-size:18px;font-weight:800;margin-bottom:8px">⏱️ Simulacro Saber Pro</div>
+    <p style="font-size:14px;color:var(--muted);margin-bottom:16px;line-height:1.6">Practica en condiciones reales de examen. Se evaluarán <strong>${totalQ} preguntas</strong> de los <strong>${mods.length} módulos</strong> que seleccionaste. El tiempo corre desde que empiezas.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
+      <div class="stat"><div class="sl">Preguntas</div><div class="sv">${totalQ}</div></div>
+      <div class="stat"><div class="sl">Módulos</div><div class="sv">${mods.length}</div></div>
+    </div>
+    <div class="tip" style="margin-bottom:16px"><strong>💡 Recomendación:</strong> Busca un lugar tranquilo, sin distracciones. No uses apuntes. Simula las condiciones reales del examen ICFES.</div>
+    <button class="btn-main" style="border:none;cursor:pointer;padding:14px;width:100%;font-size:15px;font-weight:800;border-radius:var(--radius-sm)" onclick="startSimulacro()">🚀 Iniciar simulacro</button>
+  </div>${histHtml}`;
+}
+
+window.startSimulacro=function(){
+  const mods=selectedModules.filter(id=>MODULES[id]);
+  simState={running:true,answers:{},startTime:Date.now(),timer:null,modIdx:0,qIdx:0,answered:false,mods};
+  mods.forEach(id=>{simState.answers[id]=[];});
+  renderSimQuestion();
+};
+
+function renderSimQuestion(){
+  const el=document.getElementById('tab-simulacro');
+  const {mods,modIdx,qIdx}=simState;
+  if(modIdx>=mods.length){finishSimulacro();return;}
+  const modId=mods[modIdx];
+  const mod=MODULES[modId];
+  const qs=QUESTIONS[modId]||[];
+  const q=qs[qIdx];
+  if(!q){simAdvanceMod();return;}
+  const totalQ=mods.reduce((a,id)=>(QUESTIONS[id]||[]).length+a,0);
+  const doneQ=mods.slice(0,modIdx).reduce((a,id)=>(QUESTIONS[id]||[]).length+a,0)+qIdx;
+  const elapsed=Math.floor((Date.now()-simState.startTime)/1000);
+  const mins=String(Math.floor(elapsed/60)).padStart(2,'0');
+  const secs=String(elapsed%60).padStart(2,'0');
+  el.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+    <div style="font-size:13px;font-weight:700;color:var(--primary)">${doneQ+1}/${totalQ}</div>
+    <div style="font-size:14px;font-weight:800;color:var(--danger);font-variant-numeric:tabular-nums">⏱ ${mins}:${secs}</div>
+    <button onclick="confirmAbandon()" style="font-size:12px;color:var(--muted);border:1px solid var(--border);border-radius:6px;padding:4px 10px;background:none;cursor:pointer">Abandonar</button>
+  </div>
+  <div class="eval-prog-bar" style="margin-bottom:14px"><div class="eval-prog-fill" style="width:${Math.round((doneQ/totalQ)*100)}%"></div></div>
+  <div class="q-card">
+    <div class="q-area-tag" style="color:${mod.color}">${mod.name}</div>
+    <div class="q-text">${q.q}</div>
+    <div class="opts">${q.opts.map((o,i)=>`<button class="opt" id="sopt${i}" onclick="simSelectOpt(${i})"><span class="opt-letter">${['A','B','C','D'][i]}</span>${o}</button>`).join('')}</div>
+    <div class="feedback-box" id="sfb"></div>
+  </div>
+  <div class="nav-row" style="margin-top:12px">
+    <button class="btn-skip" onclick="simSkip()">Omitir</button>
+    <button class="btn-next" id="sim-nxt" disabled onclick="simNext()">Siguiente →</button>
+  </div>`;
+  // Update timer every second
+  if(simState.timer)clearInterval(simState.timer);
+  simState.timer=setInterval(()=>{
+    const t=document.querySelector('[style*="font-variant-numeric"]');
+    if(!t){clearInterval(simState.timer);return;}
+    const e=Math.floor((Date.now()-simState.startTime)/1000);
+    t.textContent=`⏱ ${String(Math.floor(e/60)).padStart(2,'0')}:${String(e%60).padStart(2,'0')}`;
+  },1000);
+}
+
+window.simSelectOpt=function(i){
+  if(simState.answered)return;
+  simState.answered=true;
+  const{mods,modIdx,qIdx}=simState;
+  const modId=mods[modIdx];
+  const q=(QUESTIONS[modId]||[])[qIdx];
+  if(!q)return;
+  const correct=i===q.ans;
+  simState.answers[modId].push(correct?1:0);
+  document.querySelectorAll('.opt').forEach((b,idx)=>{
+    if(idx===q.ans)b.classList.add('correct');
+    else if(idx===i&&!correct)b.classList.add('wrong');
+  });
+  const fb=document.getElementById('sfb');
+  fb.style.display='block';
+  fb.style.background=correct?'var(--primary-light)':'var(--danger-light)';
+  fb.style.color=correct?'var(--primary-dark)':'var(--danger)';
+  fb.innerHTML=`<strong>${correct?'✅ Correcto':'❌ Incorrecto'}</strong> — ${q.tip}`;
+  document.getElementById('sim-nxt').disabled=false;
+};
+window.simSkip=function(){
+  const modId=simState.mods[simState.modIdx];
+  simState.answers[modId].push(0);
+  simState.answered=false;simState.qIdx++;
+  const qs=QUESTIONS[modId]||[];
+  if(simState.qIdx>=qs.length)simAdvanceMod();else renderSimQuestion();
+};
+window.simNext=function(){
+  simState.answered=false;simState.qIdx++;
+  const modId=simState.mods[simState.modIdx];
+  const qs=QUESTIONS[modId]||[];
+  if(simState.qIdx>=qs.length)simAdvanceMod();else renderSimQuestion();
+};
+function simAdvanceMod(){simState.modIdx++;simState.qIdx=0;simState.answered=false;renderSimQuestion();}
+window.confirmAbandon=function(){if(confirm('¿Seguro que quieres abandonar el simulacro? El progreso se perderá.'))abandonSimulacro();};
+function abandonSimulacro(){if(simState.timer)clearInterval(simState.timer);simState.running=false;renderSimulacro();}
+async function finishSimulacro(){
+  if(simState.timer)clearInterval(simState.timer);
+  const elapsed=Math.floor((Date.now()-simState.startTime)/1000);
+  const mins=Math.ceil(elapsed/60);
+  const mods=simState.mods;
+  const scores={};
+  mods.forEach(id=>{
+    const ans=simState.answers[id]||[];
+    scores[id]=ans.length?Math.round((ans.reduce((a,b)=>a+b,0)/ans.length)*100):0;
+  });
+  const avg=Math.round(Object.values(scores).reduce((a,b)=>a+b,0)/mods.length);
+  const record={date:new Date().toISOString(),avg,mins,scores};
+  if(!userData.simulacros)userData.simulacros=[];
+  userData.simulacros.push(record);
+  await saveUserData(userData);
+  simState.running=false;
+  const el=document.getElementById('tab-simulacro');
+  const col=avg>=70?'var(--primary)':avg>=50?'var(--warn)':'var(--danger)';
+  let detalle=mods.map(id=>{
+    const s=scores[id];const m=MODULES[id];
+    const c=s>=70?'var(--primary)':s>=50?'var(--warn)':'var(--danger)';
+    return `<div class="area-result"><div class="ar-dot" style="background:${m.color}"></div><div class="ar-name">${m.name}</div><div class="ar-bar"><div class="ar-fill" style="width:${s}%;background:${c}"></div></div><div class="ar-score" style="color:${c}">${s}%</div></div>`;
+  }).join('');
+  el.innerHTML=`<div class="card" style="margin-bottom:16px;text-align:center">
+    <div style="font-size:36px;margin-bottom:8px">${avg>=70?'🏆':avg>=50?'📈':'📚'}</div>
+    <div style="font-size:28px;font-weight:900;color:${col}">${avg}%</div>
+    <div style="font-size:15px;color:var(--muted);margin-bottom:4px">Puntaje del simulacro</div>
+    <div style="font-size:13px;color:var(--muted)">Tiempo: ${mins} min · ${mods.length} módulos</div>
+  </div>
+  <div class="section-title">Resultados por módulo</div>${detalle}
+  <div class="tip" style="margin-top:12px"><strong>${avg>=70?'¡Excelente trabajo!':avg>=50?'Buen avance, sigue practicando.':'Necesitas reforzar. No te desanimes, ¡la práctica es la clave!'}</strong></div>
+  <button class="btn-main" style="border:none;cursor:pointer;padding:12px;width:100%;font-size:14px;font-weight:700;border-radius:var(--radius-sm);margin-top:12px" onclick="renderSimulacro()">← Volver</button>`;
+}
+
+// ─── PROFILE ───
+function renderProfile(){
+  const el=document.getElementById('tab-profile');
+  const scores=userData.scores||{};
+  const mods=selectedModules.filter(id=>MODULES[id]);
+  const vals=mods.map(id=>scores[id]).filter(s=>s!==undefined);
+  const avg=vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length):null;
+  const initials=(currentUser.name||'U').split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
+  const wdays=(userData.days||[]).map(d=>DAYS[d]);
+  const weak=mods.filter(id=>scores[id]!==undefined&&scores[id]<60);
+  const strong=mods.filter(id=>scores[id]!==undefined&&scores[id]>=70);
+
+  el.innerHTML=`<div class="card">
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--border)">
+      <div class="profile-avatar">${initials}</div>
+      <div><div style="font-size:17px;font-weight:800">${currentUser.name}</div>
+      <div style="font-size:13px;color:var(--muted)">${currentUser.email}</div></div>
+    </div>
+    <div class="info-row"><span class="ir-label">Examen</span><span class="ir-val">${userData.examDate?new Date(userData.examDate+'T12:00:00').toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'}):'No definida'}</span></div>
+    <div class="info-row"><span class="ir-label">Inicio estudio</span><span class="ir-val">${userData.startDate?new Date(userData.startDate+'T12:00:00').toLocaleDateString('es-CO',{day:'numeric',month:'long'}):'No definido'}</span></div>
+    <div class="info-row"><span class="ir-label">Días disponibles</span><span class="ir-val">${wdays.join(', ')||'No definidos'}</span></div>
+    <div class="info-row"><span class="ir-label">Horas por día</span><span class="ir-val">${userData.hours||2}h</span></div>
+    <div class="info-row"><span class="ir-label">Intensidad</span><span class="ir-val" style="color:${getBadge(userData.intensity).badgeText}">${getIntLabel(userData.intensity)}</span></div>
+    <div class="info-row"><span class="ir-label">Puntaje promedio</span><span class="ir-val" style="font-size:18px;color:${avg!==null?(avg>=70?'var(--primary)':avg>=50?'var(--warn)':'var(--danger)'):'var(--muted)'}">${avg!==null?avg+'%':'Sin diagnóstico'}</span></div>
+    <div class="info-row"><span class="ir-label">Módulos</span><div style="flex:1;display:flex;flex-wrap:wrap">${mods.map(id=>`<span class="badge-pill" style="background:${MODULES[id].type==='gen'?'var(--primary-light)':'var(--purple-light)'};color:${MODULES[id].type==='gen'?'var(--primary-dark)':'var(--purple)'}">${MODULES[id].name}</span>`).join('')}</div></div>
+    ${strong.length?`<div class="info-row"><span class="ir-label">Fortalezas</span><div style="flex:1;flex-wrap:wrap;display:flex">${strong.map(id=>`<span class="badge-pill" style="background:var(--primary-light);color:var(--primary-dark)">${MODULES[id].name}</span>`).join('')}</div></div>`:''}
+    ${weak.length?`<div class="info-row"><span class="ir-label">Áreas de mejora</span><div style="flex:1;flex-wrap:wrap;display:flex">${weak.map(id=>`<span class="badge-pill" style="background:var(--danger-light);color:var(--danger)">${MODULES[id].name}</span>`).join('')}</div></div>`:''}
+    <div class="info-row"><span class="ir-label">Backend</span><span class="ir-val">${fbDb?'🔥 Firebase (en la nube)':'💾 Local (este navegador)'}</span></div>
+    <div class="info-row"><span class="ir-label">Simulacros</span><span class="ir-val">${(userData.simulacros||[]).length} realizados</span></div>
+  </div>
+  ${(userData.simulacros||[]).length?`<div class="section-title">Historial de simulacros</div>${(userData.simulacros||[]).slice(-5).reverse().map((s,i,arr)=>{const col=s.avg>=70?'var(--primary)':s.avg>=50?'var(--warn)':'var(--danger)';return`<div class="hist-row"><div style="font-size:18px">📝</div><div style="flex:1"><div style="font-size:13px;font-weight:700">Simulacro ${(userData.simulacros||[]).length-i}</div><div style="font-size:12px;color:var(--muted)">${new Date(s.date).toLocaleDateString('es-CO')} · ${s.mins} min</div></div><div style="font-size:16px;font-weight:800;color:${col}">${s.avg}%</div></div>`;}).join('')}`:''}
+  <button class="btn-sec" style="margin-top:14px;width:auto;padding:10px 20px;cursor:pointer;border-radius:var(--radius-sm)" onclick="startSetup()">✏️ Editar configuración</button>
+}
+
+</script>
+</body>
+</html>
